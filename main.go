@@ -10,6 +10,7 @@ import (
 	"flag"
 	"fmt"
 	"math"
+	"net"
 	"os"
 	"strconv"
 	"strings"
@@ -761,6 +762,10 @@ func main() {
 		os.Exit(2)
 	}
 	creds = expandHome(creds)
+	// The MySQL driver defaults to 3306, but ProxySQL's admin interface listens on 6032.
+	if _, _, err := net.SplitHostPort(cfg.addr); err != nil {
+		cfg.addr = net.JoinHostPort(strings.Trim(cfg.addr, "[]"), "6032")
+	}
 
 	user, pass, err := readCredentials(creds)
 	if err != nil {
