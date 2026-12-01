@@ -1,4 +1,4 @@
-module github.com/WahidinAji/random/proxysql-top
+module github.com/WahidinAji/proxysql-top
 
 go 1.24.0
 

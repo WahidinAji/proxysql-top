@@ -18,10 +18,25 @@ It shows:
 
 ## Install
 
-Needs Go 1.24 or newer.
+On Linux or macOS, download the latest release into `/usr/local/bin`:
 
 ```bash
-cd ~/random/proxysql-top
+curl -fsSL https://raw.githubusercontent.com/WahidinAji/proxysql-top/main/install.sh | sh
+```
+
+Run the same command again to upgrade. The script needs sudo to write to `/usr/local/bin`.
+To install somewhere else or pin a release, set the variables on `sh`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/WahidinAji/proxysql-top/main/install.sh | BIN_DIR=~/.local/bin VERSION=v0.1.0 sh
+```
+
+The release binaries are static, so the server doesn't need Go. To build from source, you need
+Go 1.24 or newer:
+
+```bash
+git clone https://github.com/WahidinAji/proxysql-top.git
+cd proxysql-top
 GOTOOLCHAIN=local go build -o proxysql-top .
 ln -sfn "$PWD/proxysql-top" ~/.local/bin/proxysql-top
 ```
