@@ -1,9 +1,10 @@
-# Builds static binaries and publishes a GitHub release when a v* tag is pushed.
-# install.sh downloads the binaries from the latest release.
+# Tests and builds static binaries on every push to main. A v* tag also publishes them as a
+# GitHub release, which install.sh downloads from.
 name: release
 
 on:
   push:
+    branches: [main]
     tags: ["v*"]
 
 permissions:
@@ -13,8 +14,8 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - name: Test
@@ -29,6 +30,7 @@ jobs:
           done
           cd dist && sha256sum proxysql-top-* > checksums.txt
       - name: Publish
+        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --generate-notes
